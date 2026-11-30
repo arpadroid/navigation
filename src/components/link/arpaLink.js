@@ -3,7 +3,6 @@ import NavLink from '../navLink/navLink.js';
 
 class Link extends NavLink {
     getDefaultConfig() {
-        this.bind('_onRouteChange', '_onHandleRouter');
         return mergeObjects(super.getDefaultConfig(), {
             listSelector: ''
         });

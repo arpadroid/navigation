@@ -41,6 +41,7 @@
     "peerDependencies": {
         "@arpadroid/context": "file:../context",
         "@arpadroid/i18n": "file:../i18n",
+        "@arpadroid/resources": "file:../resources",
         "@arpadroid/lists": "file:../lists",
         "@arpadroid/module": "file:../module",
         "@arpadroid/services": "file:../services",

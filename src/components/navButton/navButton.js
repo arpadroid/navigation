@@ -5,7 +5,7 @@
  * @typedef {import('../navList/navList.js').default} NavList
  * @typedef {import('@arpadroid/ui').ArpaZone} ArpaZone
  */
-import { mergeObjects, classNames, defineCustomElement } from '@arpadroid/tools';
+import { mergeObjects, classNames, defineCustomElement, $attr } from '@arpadroid/tools';
 import { Button } from '@arpadroid/ui';
 import Accordion from '../accordion/accordion.js';
 import NavLink from '../navLink/navLink.js';
@@ -142,12 +142,15 @@ class NavButton extends Button {
                 is-content
                 id="navList-{id}"
                 popover="{popover}"
+                filter-resource-id="{filterResourceId}"
+                filter-id="{filterId}"
                 class="${classNames(
                     ...(this.getArrayProp('button-classes') || []),
                     this.getNavigationClass(),
                     this.hasCombo() && 'comboBox',
                     this.getProp('nav-class')
                 )}"
+                ${$attr({ useRouter: this.hasProp('useRouter') })}
             ></arpa-node>
         `;
     }
