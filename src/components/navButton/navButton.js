@@ -45,6 +45,14 @@ class NavButton extends Button {
         return mergeObjects(super.getDefaultConfig(), conf);
     }
 
+    close() {
+        this.navigation?.hidePopover();
+    }
+
+    open() {
+        this.navigation?.showPopover();
+    }
+
     $preInitialize() {
         this.linksFrag = document.createDocumentFragment();
         this.initialLinks = Array.from(this.querySelectorAll('nav-link'));
