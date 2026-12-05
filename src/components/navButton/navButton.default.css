@@ -7,8 +7,8 @@
     anchor-scope: --nav-box;
 
     > nav-list {
-        margin: 0.5rem 0;
-        position-area: bottom span-left;
+        margin: 0.75rem 0.25rem;
+        position-area: bottom;
         position-anchor: --nav-box;
         position-try-fallbacks: flip-block;
     }
