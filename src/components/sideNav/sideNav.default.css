@@ -85,7 +85,7 @@ side-nav {
     padding: 0.5rem 0.5rem 0.5rem 0.25rem;
     overflow-y: auto;
     scrollbar-width: none;
-    background: var(--overlay);
+    background: var(--overlay-95);
     transition: var(--transition-shrink);
 
     .navButton nav-list {
@@ -354,8 +354,6 @@ side-nav {
     .listItem__contentWrapper {
         width: 0;
         opacity: 0;
-
-        /* display: none; */
     }
 
     .iconButton__button,
@@ -363,15 +361,15 @@ side-nav {
     button.navButton__button {
         height: var(--link-height);
     }
+
+    &.sideNav--right {
+        --link-padding: 0rem 0.25rem 0rem 1rem;
+    }
 }
 
 .sideNav.sideNav--right {
     side-nav-button > button {
         flex-direction: row-reverse;
-
-        .arpaButton__content {
-            text-align: right;
-        }
     }
 
     side-nav-button nav-list {
@@ -380,7 +378,6 @@ side-nav {
         button.navButton__button {
             flex-direction: row-reverse;
             align-self: flex-start;
-            text-align: left;
 
             .listItem__content {
                 align-self: flex-start;
@@ -410,10 +407,6 @@ side-nav {
         position: absolute;
         top: auto;
         z-index: 2;
-    }
-
-    .sideNav__links {
-        display: none;
     }
 
     .sideNav--left {
