@@ -1,6 +1,9 @@
 /* stylelint-disable no-descending-specificity */
 side-nav {
     --button-outline-hover: none;
+    --side-nav-icon-size: 1.2rem;
+    --side-nav-icon-color: var(--grey-300);
+    --link-text-color: var(--grey-600);
 
     /**
     * Sizing
@@ -18,21 +21,19 @@ side-nav {
     --collapsed-gap: 0.125rem;
     --collapsed-header-height: 3rem;
     --collapsed-height: var(--collapsed-size);
-    --collapsed-size: 2.75rem;
+    --collapsed-size: 3rem;
     --collapsed-width: var(--collapsed-size);
 
     /* Font */
-    --link-text-weight: 600;
+    --link-text-weight: 700;
     --link-text-bold: 700;
 
     /* Colors */
     --drop-color: var(--grey-200);
-    --icon-color: var(--grey-450);
     --link-bg-color: transparent;
     --link-bg-color-hover: transparent;
     --link-border-width: 0.125rem;
     --link-border-color: transparent;
-    --link-text-color: var(--grey-600);
 
     /* Hover */
     --link-color-hover: var(--color-primary);
@@ -41,9 +42,9 @@ side-nav {
     --button-color-hover: var(--link-color-hover);
 
     /* Links */
-    --link-height: var(--collapsed-height);
-    --link-padding: 0rem 0.75rem 0rem 1rem;
-    --link-padding-collapsed: 0 0.675rem;
+    --link-height: 2.24rem;
+    --link-padding: 0rem 1rem 0rem 1rem;
+    --link-padding-collapsed: 0 1rem;
     --link-gap: 0.75rem;
 
     /** Transitions */
@@ -71,21 +72,28 @@ side-nav {
 }
 
 .sideNav {
+    position: sticky;
+    top: 0;
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     flex-direction: column;
     gap: var(--gap);
     justify-content: flex-start;
     width: var(--width);
     max-width: var(--width);
-    padding: 0.5rem 0.5rem 0.5rem 0.125rem;
-    overflow: auto;
+    max-height: 100dvh;
+    padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+    overflow-y: auto;
     scrollbar-width: none;
-    box-shadow: 0.125rem 0 1rem rgb(0 0 0 / 20%);
+    background: var(--overlay);
     transition: var(--transition-shrink);
 
-    @starting-style {
-        /* width: var(--collapsed-size); */
+    .navButton nav-list {
+        margin: 0;
+    }
+
+    &:not(.sideNav--collapsing) {
+        width: min-content;
     }
 
     &::-webkit-scrollbar {
@@ -140,6 +148,7 @@ side-nav {
         .arpaButton__content,
         .listItem__content {
             font-family: var(--font-quicksand);
+            font-size: 0.95rem;
             font-weight: var(--link-text-weight);
             color: var(--link-text-color);
             text-align: left;
@@ -154,14 +163,19 @@ side-nav {
         }
 
         .icon {
-            font-size: var(--icon-size);
-            color: var(--icon-color);
+            --icon-size: var(--side-nav-icon-size, 1.2rem);
+
+            font-weight: bold;
+            color: var(--side-nav-icon-color);
         }
 
         &:hover {
             --link-text-color: var(--link-text-color-hover);
-            --icon-color: var(--icon-color-hover);
             --drop-color: var(--color-primary);
+
+            .icon {
+                color: var(--icon-color-hover);
+            }
 
             background-color: var(--link-bg-color-hover);
         }
@@ -221,7 +235,7 @@ side-nav {
     .listItem__link::before,
     .navButton__button::before {
         position: absolute;
-        inset: 0.5rem auto 0.5rem 0.125rem;
+        inset: 0.25rem auto 0.25rem 0.125rem;
         display: block;
         width: 0.275rem;
         content: '';
@@ -303,12 +317,8 @@ side-nav {
 .sideNav--collapsing {
     --gap: var(--collapsed-gap);
     --animation-opacity: 0;
-    --link-padding: var(--link-padding-collapsed);
-    --link-border-color: var(--grey-100);
 
     width: 3.4rem;
-    height: var(--collapsed-height);
-    padding: 0.25rem;
     overflow-x: hidden;
 
     nav-link:has(.listItem__iconRight) .listItem__icon {
@@ -320,11 +330,6 @@ side-nav {
     }
 
     .sideNav__toggleButton {
-        .iconButton__button {
-            padding: 0;
-            margin: 0;
-        }
-
         .icon--expand_more {
             transform: rotate(-90deg);
         }
@@ -347,15 +352,41 @@ side-nav {
     }
 
     .listItem__contentWrapper {
-        display: none;
+        width: 0;
+        opacity: 0;
+
+        /* display: none; */
     }
 
     .iconButton__button,
     .listItem__link,
     button.navButton__button {
-        height: var(--collapsed-height);
-        max-height: var(--collapsed-height);
-        border-radius: 0.5rem;
+        height: var(--link-height);
+    }
+}
+
+.sideNav.sideNav--right {
+    side-nav-button > button {
+        flex-direction: row-reverse;
+
+        .arpaButton__content {
+            text-align: right;
+        }
+    }
+
+    side-nav-button nav-list {
+        .iconButton__button,
+        .listItem__link,
+        button.navButton__button {
+            flex-direction: row-reverse;
+            align-self: flex-start;
+            text-align: left;
+
+            .listItem__content {
+                align-self: flex-start;
+                text-align: left;
+            }
+        }
     }
 }
 
@@ -371,5 +402,25 @@ side-nav {
 
     @starting-style {
         opacity: 0;
+    }
+}
+
+@media (width <= 1024px) {
+    .sideNav {
+        position: absolute;
+        top: auto;
+        z-index: 2;
+    }
+
+    .sideNav__links {
+        display: none;
+    }
+
+    .sideNav--left {
+        left: 0;
+    }
+
+    .sideNav--right {
+        right: 0;
     }
 }

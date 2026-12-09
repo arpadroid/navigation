@@ -206,19 +206,24 @@ class NavLink extends ListItem {
         return attr;
     }
 
+    $renderBlueprint() {
+        return html`
+            ${super.$renderBlueprint()}
+            <arpa-node
+                can-render="tooltip"
+                tag="arpa-tooltip"
+                name="tooltip"
+                handler="a"
+                class="navLink__tooltip"
+                position="{tooltipPosition}"
+            ></arpa-node>
+        `;
+    }
+
     $renderTemplate() {
         return html`
             ${super.$renderTemplate()}
-            <arpa-zone name="main">
-                <arpa-node
-                    can-render="tooltip"
-                    tag="arpa-tooltip"
-                    name="tooltip"
-                    handler="a"
-                    class="navLink__tooltip"
-                    position="{tooltipPosition}"
-                ></arpa-node>
-            </arpa-zone>
+            <arpa-zone name="main">{tooltip}</arpa-zone>
         `;
     }
 

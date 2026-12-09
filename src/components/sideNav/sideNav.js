@@ -66,7 +66,7 @@ class SideNav extends ArpaElement {
                 <arpa-node name="headerContent"> </arpa-node>
             </arpa-node>
 
-            <arpa-node name="links"></arpa-node>
+            <arpa-node name="links" must-render is-content></arpa-node>
             <arpa-node name="footer">
                 <arpa-node name="footerContent"></arpa-node>
             </arpa-node>
