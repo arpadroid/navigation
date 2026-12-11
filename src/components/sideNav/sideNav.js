@@ -34,6 +34,9 @@ class SideNav extends ArpaElement {
         const conf = {
             className: 'sideNav',
             collapsedClass: 'sideNav--collapsing',
+            icon: 'menu',
+            expandIcon: 'expand_more',
+            collapseIcon: 'chevron_left',
             accordion: {
                 enabled: true,
                 config: {
@@ -53,14 +56,13 @@ class SideNav extends ArpaElement {
                 <arpa-node name="titleContainer">
                     <arpa-node name="title" tag="h2"></arpa-node>
                     <arpa-node
-                        must-render
                         name="toggleButton"
-                        tag="icon-button"
-                        icon="expand_more"
+                        tag="nav-link"
+                        must-render
+                        icon-right="{expandIcon}"
                         on-click="{toggleNav}"
                         aria-label="{toggleTooltip()}"
                     >
-                        expand_more
                     </arpa-node>
                 </arpa-node>
                 <arpa-node name="headerContent"> </arpa-node>

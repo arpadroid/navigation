@@ -2,6 +2,9 @@ import { ArpaElementConfigType } from '@arpadroid/ui';
 import { AccordionConfigType } from '../accordion/accordion.types';
 
 export type SideNavConfigType = ArpaElementConfigType & {
+    icon?: string;
+    expandIcon?: string;
+    collapseIcon?: string;
     collapsedClass?: string;
     accordion?: {
         enabled?: boolean;

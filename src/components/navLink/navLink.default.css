@@ -6,8 +6,12 @@ li.navLink {
 
 .navLink {
     display: flex;
-    align-items: center;
     flex: 0 1 auto;
+    align-items: center;
+
+    arpa-tooltip.tooltip {
+        display: contents;
+    }
 
     .listItem__content {
         display: flex;
