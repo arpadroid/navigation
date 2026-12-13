@@ -102,7 +102,7 @@ side-nav {
 
 .sideNav {
     position: sticky;
-    top: 0;
+    top: var(--page-header-height, 0);
     z-index: 1;
     display: flex;
     flex: 0 0 auto;
@@ -111,7 +111,7 @@ side-nav {
     justify-content: flex-start;
     width: var(--sidenav-width);
     max-width: var(--sidenav-width);
-    max-height: 100dvh;
+    max-height: calc(100dvh - var(--page-header-height, 0));
     padding: var(--sidenav-padding);
     overflow-y: auto;
     scrollbar-width: none;
