@@ -1,70 +1,60 @@
 side-nav {
     /* Sizing */
-    --sidenav-gap: 0.25rem;
+    --sidenav-gap: 0.5rem;
     --sidenav-collapsed-gap: 0.125rem;
-    --sidenav-padding: 0.5rem 0.75rem;
+    --sidenav-padding-collapsed: 0.5rem 0.75rem;
+    --sidenav-padding: 0.5rem 1.25rem;
     --sidenav-width: min-content;
     --sidenav-collapsed-width: 4.4rem;
-    --sidenav-min-width: 15rem;
+    --sidenav-min-width: 13rem;
     --sidenav-margin: 0.5rem;
+    --sideNav-mobile-max: 43.75rem;
 
-    /* Links */
-    --link-border-color: transparent;
-    --sidenav-link-bg-hover: transparent;
-    --sidenav-link-bg: transparent;
-    --sidenav-link-border-width: 0.125rem;
-    --sidenav-link-color-hover: var(--color-primary);
-    --sidenav-link-color: var(--grey-500);
-    --sidenav-link-weight: 700;
-    --sidenav-link-gap: 1rem;
-    --sidenav-link-height: 2.24rem;
-    --sidenav-link-padding: 0rem 0.5rem 0rem 1.25rem;
+    /* Colors */
+    --sidenav-focus-color: var(--grey-650);
+    --sidenav-hover-color: var(--color-primary-dark);
+    --sidenav-open-color: var(--grey-500);
+    --sidenav-drop-color: var(--grey-200);
 
     /* Icons */
     --sidenav-icon-size: 1.2rem;
     --sidenav-icon-color: var(--grey-300);
     --sidenav-icon-color-hover: var(--color-primary);
 
-    /* Colors */
-    --sidenav-drop-color: var(--grey-200);
-
-    /* Text */
-
+    /* Links */
+    --link-border-color: transparent;
+    --sidenav-link-bg-hover: transparent;
+    --sidenav-link-bg: transparent;
+    --sidenav-link-border-width: 0.125rem;
+    --sidenav-link-color: var(--grey-500);
+    --sidenav-link-weight: 700;
+    --sidenav-link-gap: 1rem;
+    --sidenav-link-height: 2.25rem;
+    --sidenav-link-padding: 0rem 0.5rem 0rem 1.25rem;
     --button-radius: 0.5rem;
 
-    /* Collapsed */
-
-    /* Font */
-
-    /* Hover */
-
     /** Transitions */
-    --animation-opacity: 1;
-    --transition-delay: 0.2s;
-    --transition-width-delay: 0.2s;
 
     interpolate-size: allow-keywords;
 
-    --shrink-ease: var(--easeOutSine);
-    --grow-ease: var(--easeOutQuad);
-    --transform-duration: 0.4s;
+    --animation-opacity: 1;
+    --transition-delay: 0.2s;
+    --transition-width-delay: 0.2s;
+    --shrink-ease: var(--easeInSine);
+    --grow-ease: var(--easeOutSine);
+    --transform-duration: 0.3s;
     --transition-fade: opacity 0.2s var(--easeOutSine);
     --transition-shrink:
         width var(--transform-duration) var(--shrink-ease) var(--transition-width-delay),
         max-width var(--transform-duration) var(--shrink-ease) var(--transition-width-delay),
-        opacity 0.3s var(--shrink-ease), gap 0.3s var(--transition-delay),
-        padding 0.3s var(--transition-delay);
+        opacity var(--transform-duration) var(--shrink-ease),
+        gap var(--transform-duration) var(--transition-delay),
+        padding var(--transform-duration) var(--transition-delay);
     --transition-grow:
         width var(--transform-duration) var(--grow-ease),
-        max-width var(--transform-duration) var(--grow-ease), opacity 0.3s var(--grow-ease),
-        gap 0.3s var(--grow-ease), padding 0.3s var(--grow-ease);
-}
-
-.sideNav__toggleButton.sideNav__toggleButton {
-    .tooltip__content {
-        position: fixed;
-        top: auto;
-    }
+        max-width var(--transform-duration) var(--grow-ease),
+        opacity var(--transform-duration) var(--grow-ease), gap var(--transform-duration) var(--grow-ease),
+        padding var(--transform-duration) var(--grow-ease);
 }
 
 .sideNav__titleContainer {
@@ -86,7 +76,7 @@ side-nav {
 .sideNav__tooltip {
     .tooltip__content.tooltip__content {
         position: relative;
-        margin-top: -1.5rem;
+        margin-top: -1rem;
         font-size: 0.9rem;
         font-weight: 700;
         color: var(--grey-600);
@@ -113,6 +103,7 @@ side-nav {
 .sideNav {
     position: sticky;
     top: 0;
+    z-index: 1;
     display: flex;
     flex: 0 0 auto;
     flex-direction: column;
@@ -127,11 +118,32 @@ side-nav {
     background: var(--grey-30);
     transition: var(--transition-shrink);
 
+    .sideNav__tooltip {
+        display: none;
+
+        .tooltip__content {
+            margin-left: 1rem;
+        }
+    }
+
+    .sideNav__toggleButton.sideNav__toggleButton {
+        .listItem__icon {
+            /* --icon-size: 1.4rem; */
+
+            color: var(--color-primary);
+        }
+
+        .tooltip__content {
+            position: fixed;
+            top: auto;
+        }
+    }
+
     .navButton nav-list {
         margin: 0;
     }
 
-    &:not(.sideNav--collapsing) {
+    &:not(.sideNav--collapsed) {
         width: var(--sidenav-width);
     }
 
@@ -143,24 +155,15 @@ side-nav {
         align-self: flex-end;
     }
 
-    .sideNav__tooltip {
-        display: none;
-
-        .tooltip__content {
-            margin-left: 1rem;
-        }
-    }
-
     .listItem__iconRight {
+        margin-left: auto;
         opacity: 1;
-        transition: var(--theme-transition);
     }
 
     /* LINKS and BUTTONS */
 
-    button.listItem__main,
-    .iconButton__button,
     .listItem__link,
+    button.listItem__main,
     button.navButton__button {
         position: relative;
         display: flex;
@@ -209,20 +212,20 @@ side-nav {
         }
 
         &:hover {
-            --sidenav-link-color: var(--sidenav-link-color-hover);
-            --sidenav-drop-color: var(--color-primary);
+            --sidenav-link-color: var(--sidenav-hover-color);
+            --sidenav-drop-color: var(--sidenav-hover-color);
 
             .icon {
-                color: var(--sidenav-icon-color-hover);
+                color: var(--sidenav-hover-color);
             }
 
             background-color: var(--sidenav-link-bg-hover);
         }
 
         &:focus {
-            --sidenav-link-color: var(--color-primary);
-            --icon-color: var(--color-primary);
-            --sidenav-drop-color: var(--color-primary);
+            --sidenav-link-color: var(--sidenav-focus-color);
+            --sidenav-icon-color: var(--sidenav-focus-color);
+            --sidenav-drop-color: var(--sidenav-focus-color);
 
             background-color: var(--sidenav-link-bg-hover);
 
@@ -231,7 +234,7 @@ side-nav {
                 text-decoration: underline;
                 text-decoration-thickness: 0.125rem;
                 text-decoration-style: dashed;
-                text-decoration-color: var(--color-primary);
+                text-decoration-color: var(--sidenav-focus-color);
                 text-underline-offset: 0.25rem;
             }
         }
@@ -240,23 +243,22 @@ side-nav {
     /**
     * Accordion Item open state
     */
+
     .accordion__item--open {
         > .navButton__button {
-            --sidenav-link-color: var(--color-primary-dark);
-            --icon-color: var(--color-primary-dark);
+            --sidenav-link-color: var(--grey-650);
+            --sidenav-icon-color: var(--sidenav-open-color);
             --sidenav-drop-color: var(--color-primary-dark);
 
             .icon--chevron_left {
+                color: var(--color-primary-dark);
                 transform: rotate(270deg);
             }
         }
     }
 }
 
-/* ------------ 
- -- LINKS
- -------------- */
-
+/*  LINKS */
 .sideNav__links {
     position: relative;
 
@@ -274,7 +276,7 @@ side-nav {
     .listItem__link::before,
     .navButton__button::before {
         position: absolute;
-        inset: 0.25rem auto 0.25rem 0.125rem;
+        inset: 0.25rem auto 0.25rem 0.25rem;
         display: block;
         width: 0.275rem;
         content: '';
@@ -296,53 +298,35 @@ side-nav {
     }
 }
 
+/* SideNav left */
 .sideNav.sideNav--left {
     margin-right: var(--sidenav-margin);
     box-shadow: 0 1.5625rem 3.125rem -0.75rem var(--tw-shadow-color, #00000040);
 }
 
+/* SideNav right */
 .sideNav.sideNav--right {
     margin-left: var(--sidenav-margin);
     box-shadow: 0 1.5625rem 3.125rem -0.75rem var(--tw-shadow-color, #00000040);
 
-    /* side-nav-button nav-list {
-        .iconButton__button,
-        .listItem__link,
-        button.navButton__button {
-            .listItem__content {
-                text-align: right;
-            }
+    .sideNav__tooltip {
+        .tooltip__content {
+            margin-left: -1rem;
         }
-    } */
+    }
 }
 
 /* - Collapse - */
 
-.sideNav.sideNav--collapsing {
+.sideNav.sideNav--collapsed {
     --gap: var(--sidenav-collapsed-gap);
-    --animation-opacity: 0;
+    --transition-width-delay: 0s;
+    --sidenav-padding: var(--sidenav-padding-collapsed);
+    --transform-duration: 0.2s;
 
     width: var(--sidenav-collapsed-width);
+    min-width: 0;
     overflow-x: hidden;
-
-    .sideNav__tooltip {
-        display: block;
-    }
-
-    .sideNav__toggleButton .icon--expand_more {
-        transform: rotate(-90deg);
-    }
-
-    .listItem__main {
-        gap: 0;
-        max-width: 0;
-    }
-
-    .sideNav__links > nav-link .listItem__iconRight,
-    .sideNav__title,
-    .listItem__contentWrapper {
-        opacity: 0;
-    }
 }
 
 /* - Expand - */
@@ -367,7 +351,7 @@ side-nav {
 }
 
 /* Mobile */
-@media (width <= 900px) {
+@media (width <= 700px) {
     .sideNav {
         position: fixed;
         top: anchor(bottom);
@@ -377,12 +361,12 @@ side-nav {
         border-radius: 4px 0 0 4px;
 
         .sideNav__toggleButton {
-            --size: 1.5rem;
+            display: none;
         }
 
-        &.sideNav--collapsing.sideNav--collapsing {
-            width: 0;
-            min-width: 0;
+        &.sideNav--collapsed.sideNav--collapsed {
+            --sidenav-collapsed-width: 0;
+
             padding: 0;
             margin: 0;
         }
@@ -394,5 +378,33 @@ side-nav {
 
     .sideNav--right {
         right: 0;
+    }
+}
+
+@media (width > 700px) {
+    .sideNav.sideNav--collapsed {
+        --transition-width-delay: 0s;
+        --animation-opacity: 0;
+
+        .sideNav__tooltip {
+            display: block;
+        }
+
+        .sideNav__toggleButton .icon--expand_more {
+            transform: rotate(-90deg);
+        }
+
+        .sideNav__titleContainer .listItem__icon,
+        .listItem__main {
+            gap: 0;
+            max-width: 0;
+        }
+
+        .sideNav__titleContainer .listItem__icon,
+        .sideNav__links > nav-link .listItem__iconRight,
+        .sideNav__title,
+        .listItem__contentWrapper {
+            opacity: 0;
+        }
     }
 }

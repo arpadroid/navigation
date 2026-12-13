@@ -33,7 +33,8 @@ class SideNav extends ArpaElement {
         /** @type {SideNavConfigType} */
         const conf = {
             className: 'sideNav',
-            collapsedClass: 'sideNav--collapsing',
+            collapsedClass: 'sideNav--collapsed',
+            classNames: ['sideNav--collapsed'],
             icon: 'menu',
             expandIcon: 'expand_more',
             collapseIcon: 'chevron_left',
@@ -59,6 +60,7 @@ class SideNav extends ArpaElement {
                         name="toggleButton"
                         tag="nav-link"
                         must-render
+                        icon="{icon}"
                         icon-right="{expandIcon}"
                         on-click="{toggleNav}"
                         aria-label="{toggleTooltip()}"
@@ -75,27 +77,39 @@ class SideNav extends ArpaElement {
         `;
     }
 
+    open() {
+        this.classList.remove(this.getProp('collapsedClass'));
+        this.classList.add('sideNav--expanding');
+        setTimeout(() => this.classList.remove('sideNav--expanding'), 1000);
+        this.updateTooltip();
+    }
+
+    close() {
+        this.classList.add(this.getProp('collapsed-class'));
+        this.updateTooltip();
+    }
+
+    updateTooltip() {
+        const toggleButton = /** @type {IconButton | undefined} */ (this.getNode('toggleButton'));
+        const tooltipText = this.getToggleTooltip();
+        toggleButton?.setProp('tooltip', tooltipText);
+        toggleButton?.setAttribute('aria-label', tooltipText);
+        toggleButton?.setAttribute('label', tooltipText);
+    }
+
     /**
      * Toggles the navigation menu.
      * @param {Event} _event
      */
     toggleNav(_event) {
         const className = this.getProp('collapsed-class');
-
-        const toggleButton = /** @type {IconButton | undefined} */ (this.getNode('toggleButton'));
-
         if (!className) return;
+
         if (this.classList.contains(className)) {
-            this.classList.remove(className);
-            this.classList.add('sideNav--expanding');
-            setTimeout(() => this.classList.remove('sideNav--expanding'), 1000);
+            this.open();
         } else {
-            this.classList.add(className);
+            this.close();
         }
-        const tooltipText = this.getToggleTooltip();
-        toggleButton?.setProp('tooltip', tooltipText);
-        toggleButton?.setAttribute('aria-label', tooltipText);
-        toggleButton?.setAttribute('label', tooltipText);
     }
 
     getToggleTooltip() {
@@ -122,7 +136,7 @@ class SideNav extends ArpaElement {
             handler: linksNode,
             position: 'cursor',
             hasCursorPosition: true,
-            cursorTooltipPosition: 'right',
+            cursorTooltipPosition: this.classList.contains('sideNav--right') ? 'left' : 'right',
             cursorPositionAxis: 'y',
             onMouseTargetUpdate: this._onTooltipTargetUpdate
         });
