@@ -18,8 +18,8 @@ li.navLink {
         flex-direction: row;
         gap: 0.5rem;
         font-size: 1rem;
-        font-weight: 500;
-        color: var(--grey-500);
+        color: var(--grey-750);
+        
     }
 
     .navLink__handler {

@@ -2,7 +2,7 @@
  * @typedef {import('./sideNav.types.js').SideNavConfigType} SideNavConfigType
  * @typedef {import('../navButton/navButton.js').default} NavButton
  * @typedef {import('@arpadroid/ui').IconButton} IconButton
- * @typedef {import('./components/sideNavButton/sideNavButton.js').default} SideNavButton
+ * @typedef {import('./sideNavButton.js').default} SideNavButton
  */
 import { observerMixin, dummySignal, dummyListener, defineCustomElement } from '@arpadroid/tools';
 import { ArpaElement, Tooltip } from '@arpadroid/ui';
@@ -20,7 +20,7 @@ class SideNav extends ArpaElement {
      */
     constructor(config = {}) {
         super(config);
-        this.bind('_onTooltipTargetUpdate');
+        this.bind('_onTooltipTargetUpdate', 'onClosed');
         this.signal = dummySignal;
         this.on = dummyListener;
         observerMixin(this);
@@ -34,7 +34,8 @@ class SideNav extends ArpaElement {
         const conf = {
             className: 'sideNav',
             collapsedClass: 'sideNav--collapsed',
-            classNames: ['sideNav--collapsed'],
+            collapsingClass: 'sideNav--collapsing',
+            classNames: ['sideNav--collapsing sideNav--collapsed'],
             icon: 'menu',
             expandIcon: 'expand_more',
             collapseIcon: 'chevron_left',
@@ -79,14 +80,24 @@ class SideNav extends ArpaElement {
 
     open() {
         this.classList.remove(this.getProp('collapsedClass'));
+        this.classList.remove(this.getProp('collapsingClass'));
+
         this.classList.add('sideNav--expanding');
         setTimeout(() => this.classList.remove('sideNav--expanding'), 1000);
         this.updateTooltip();
     }
 
     close() {
-        this.classList.add(this.getProp('collapsed-class'));
-        this.updateTooltip();
+        this.addEventListener('transitionend', this.onClosed);
+        requestAnimationFrame(() => {
+            this.classList.add(this.getProp('collapsingClass'));
+            this.updateTooltip();
+        });
+    }
+
+    onClosed() {
+        this.classList.add(this.getProp('collapsedClass'));
+        this.removeEventListener('transitionend', this.onClosed);
     }
 
     updateTooltip() {
@@ -102,7 +113,7 @@ class SideNav extends ArpaElement {
      * @param {Event} _event
      */
     toggleNav(_event) {
-        const className = this.getProp('collapsed-class');
+        const className = this.getProp('collapsedClass');
         if (!className) return;
 
         if (this.classList.contains(className)) {
@@ -113,7 +124,7 @@ class SideNav extends ArpaElement {
     }
 
     getToggleTooltip() {
-        const className = this.getProp('collapsed-class');
+        const className = this.getProp('collapsingClass');
         if (!className) return 'Collapse';
         return this.classList.contains(className) ? 'Expand' : 'Collapse';
     }

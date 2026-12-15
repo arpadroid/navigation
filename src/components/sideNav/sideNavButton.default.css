@@ -1,0 +1,87 @@
+side-nav-button {
+    --sidenav-link-weight: var(--sidenav-expandable-link-weight);
+    --sidenav-link-bg-hover: var(--color-surface);
+    --drop-inset: 0.25rem auto 0.25rem 0.25rem;
+
+    border-left: 0.125rem solid var(--color-background);
+    border-radius: 0 0 0 0.5rem;
+
+    > .navButton__button {
+        &::before {
+            position: absolute;
+            inset: var(--drop-inset);
+            display: block;
+            width: 0.1875rem;
+            content: '';
+            background-color: var(--sidenav-drop-color);
+            border-radius: var(--sidenav-button-radius);
+            transition: var(--theme-transition);
+        }
+    }
+}
+
+side-nav-button.accordion__item--open {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    box-shadow: -0.125rem 0.125rem 0.125rem 1px rgb(0 0 0 / 4%);
+
+    > .navButton__button {
+        --sidenav-icon-color: var(--sidenav-open-color);
+        --sidenav-drop-color: var(--sidenav-drop-active-color);
+
+        .arpaButton__content {
+            font-weight: 500;
+            color: var(--grey-800);
+        }
+
+        .icon {
+            color: var(--sidenav-icon-color-hover);
+        }
+
+        .icon--chevron_left {
+            transform: rotate(270deg);
+        }
+    }
+}
+
+.sideNav.sideNav--left {
+    side-nav-button.navButton {
+        border-right: 0.125rem solid var(--color-background);
+        border-left: 0;
+        border-radius: 0 0 0.5rem;
+
+        &.accordion__item--open {
+            box-shadow: 0.125rem 0.125rem 0.125rem 1px rgb(0 0 0 / 4%);
+        }
+    }
+}
+
+.sideNav.sideNav--collapsing {
+    side-nav-button {
+        --drop-inset: 0.5rem auto 0.5rem 0.125rem;
+    }
+
+    &.sideNav--right {
+        side-nav-button {
+            padding-left: 0.25rem;
+            margin-right: 0.25rem;
+
+            .listItem__link {
+                --sidenav-link-padding: 0 0.25rem 0 0.25rem;
+
+                margin-left: 0.25rem;
+            }
+        }
+    }
+
+    &.sideNav--left {
+        side-nav-button {
+            padding-right: 0.25rem;
+            margin-left: 0.5rem;
+
+            .listItem__link {
+                --sidenav-link-padding: 0 0.25rem 0 0.5rem;
+            }
+        }
+    }
+}

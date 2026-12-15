@@ -1,8 +1,8 @@
 /**
- * @typedef {import('../../../navButton/navButton.types').NavButtonConfigType} NavButtonConfigType
+ * @typedef {import('../navButton/navButton.types').NavButtonConfigType} NavButtonConfigType
  */
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';
-import NavButton from '../../../navButton/navButton';
+import NavButton from '../navButton/navButton';
 
 class SideNavButton extends NavButton {
     /**

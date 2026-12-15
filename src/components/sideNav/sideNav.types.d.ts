@@ -6,6 +6,7 @@ export type SideNavConfigType = ArpaElementConfigType & {
     expandIcon?: string;
     collapseIcon?: string;
     collapsedClass?: string;
+    collapsingClass?: string;
     accordion?: {
         enabled?: boolean;
         config?: AccordionConfigType;

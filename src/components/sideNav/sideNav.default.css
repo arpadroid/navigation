@@ -1,54 +1,61 @@
 side-nav {
     /* Sizing */
-    --sidenav-gap: 0.5rem;
+    --sidenav-gap: 0.25rem;
     --sidenav-collapsed-gap: 0.125rem;
     --sidenav-padding-collapsed: 0.5rem 0.75rem;
-    --sidenav-padding: 0.5rem 1.25rem;
+    --sidenav-padding: 0.5rem 0.75rem;
     --sidenav-width: min-content;
-    --sidenav-collapsed-width: 4.4rem;
-    --sidenav-min-width: 13rem;
+    --sidenav-collapsed-width: 4.25rem;
+    --sidenav-min-width: 14rem;
     --sidenav-margin: 0.5rem;
     --sideNav-mobile-max: 43.75rem;
+    --sidenav-active-color: #4b0082;
 
     /* Colors */
     --sidenav-focus-color: var(--grey-650);
-    --sidenav-hover-color: var(--color-primary-dark);
+    --sidenav-hover-color: var(--grey-800);
     --sidenav-open-color: var(--grey-500);
-    --sidenav-drop-color: var(--grey-200);
+    --sidenav-drop-color: var(--grey-150);
+    --sidenav-drop-active-color: var(--sidenav-active-color);
 
     /* Icons */
-    --sidenav-icon-size: 1.2rem;
-    --sidenav-icon-color: var(--grey-300);
-    --sidenav-icon-color-hover: var(--color-primary);
+    --sidenav-icon-size: 1.1rem;
+    --sidenav-icon-color: var(--grey-500);
+    --sidenav-icon-color-hover: var(--sidenav-active-color);
 
     /* Links */
-    --link-border-color: transparent;
+    --sidenav-link-border-color: transparent;
+    --sidenav-expandable-link-font: var(--font-avant-garde-gothic-condensed);
+    --sidenav-expandable-link-weight: 400;
     --sidenav-link-bg-hover: transparent;
     --sidenav-link-bg: transparent;
     --sidenav-link-border-width: 0.125rem;
-    --sidenav-link-color: var(--grey-500);
-    --sidenav-link-weight: 700;
-    --sidenav-link-gap: 1rem;
-    --sidenav-link-height: 2.25rem;
-    --sidenav-link-padding: 0rem 0.5rem 0rem 1.25rem;
-    --button-radius: 0.5rem;
+    --sidenav-link-color: var(--grey-750);
+    --sidenav-link-font: var(--font-jost);
+    --sidenav-link-font-size: 0.9rem;
+    --sidenav-expandable-link-font-size: 0.75rem;
+    --sidenav-link-gap: 0.5rem;
+    --sidenav-link-height: 2rem;
+    --sidenav-link-padding: 0 0.25rem 0 0.75rem;
+    --sidenav-link-weight: 400;
+    --sidenav-button-radius: 0.5rem;
+    --sidenav-link-width: 100%;
 
     /** Transitions */
 
     interpolate-size: allow-keywords;
 
     --animation-opacity: 1;
-    --transition-delay: 0.2s;
-    --transition-width-delay: 0.2s;
-    --shrink-ease: var(--easeInSine);
+    --transition-delay: 0s;
+    --transition-width-delay: 0s;
+    --shrink-ease: var(--easeOutSine);
     --grow-ease: var(--easeOutSine);
-    --transform-duration: 0.3s;
-    --transition-fade: opacity 0.2s var(--easeOutSine);
+    --transform-duration: 0.2s;
+    --transition-fade: opacity 0.1s var(--easeOutSine);
     --transition-shrink:
         width var(--transform-duration) var(--shrink-ease) var(--transition-width-delay),
         max-width var(--transform-duration) var(--shrink-ease) var(--transition-width-delay),
-        opacity var(--transform-duration) var(--shrink-ease),
-        gap var(--transform-duration) var(--transition-delay),
+        opacity 0.2s var(--shrink-ease), gap var(--transform-duration) var(--transition-delay),
         padding var(--transform-duration) var(--transition-delay);
     --transition-grow:
         width var(--transform-duration) var(--grow-ease),
@@ -75,11 +82,13 @@ side-nav {
 
 .sideNav__tooltip {
     .tooltip__content.tooltip__content {
+        --border-color: var(--sidenav-active-color);
+
         position: relative;
-        margin-top: -1rem;
-        font-size: 0.9rem;
+        margin-top: -1.25rem;
+        font-family: var(--font-jost);
         font-weight: 700;
-        color: var(--grey-600);
+        color: var(--sidenav-active-color);
     }
 }
 
@@ -95,9 +104,7 @@ side-nav {
 .sideNav__headerContent {
     height: auto;
     opacity: var(--animation-opacity);
-    transition:
-        var(--transition-fade),
-        width var(--transform-duration) var(--grow-ease);
+    transition: var(--transition-fade);
 }
 
 .sideNav {
@@ -115,7 +122,7 @@ side-nav {
     padding: var(--sidenav-padding);
     overflow-y: auto;
     scrollbar-width: none;
-    background: var(--grey-30);
+    background: var(--color-background);
     transition: var(--transition-shrink);
 
     .sideNav__tooltip {
@@ -128,9 +135,7 @@ side-nav {
 
     .sideNav__toggleButton.sideNav__toggleButton {
         .listItem__icon {
-            /* --icon-size: 1.4rem; */
-
-            color: var(--color-primary);
+            color: var(--sidenav-active-color);
         }
 
         .tooltip__content {
@@ -143,7 +148,7 @@ side-nav {
         margin: 0;
     }
 
-    &:not(.sideNav--collapsed) {
+    &:not(.sideNav--collapsing) {
         width: var(--sidenav-width);
     }
 
@@ -151,34 +156,21 @@ side-nav {
         display: none;
     }
 
-    side-nav-button .listItem__content {
-        align-self: flex-end;
-    }
-
-    .listItem__iconRight {
-        margin-left: auto;
-        opacity: 1;
-    }
-
     /* LINKS and BUTTONS */
 
     .listItem__link,
     button.listItem__main,
     button.navButton__button {
-        position: relative;
-        display: flex;
         gap: var(--sidenav-link-gap);
-        align-items: center;
-        width: 100%;
+        width: var(--sidenav-link-width);
         height: auto;
         min-height: var(--sidenav-link-height);
         padding: var(--sidenav-link-padding);
-        cursor: pointer;
         outline: none;
         background-color: var(--sidenav-link-bg);
-        border: var(--sidenav-link-border-width) solid var(--link-border-color);
-        border-radius: var(--button-radius);
-        box-shadow: none !important;
+        border: var(--sidenav-link-border-width) solid var(--sidenav-link-border-color);
+        border-radius: var(--sidenav-button-radius);
+        box-shadow: none;
         transition: var(--theme-transition);
 
         .arpaButton__rhsIcon {
@@ -188,9 +180,12 @@ side-nav {
 
         .arpaButton__content,
         .listItem__content {
-            font-family: var(--font-quicksand);
-            font-size: 0.95rem;
+            height: 1.25rem;
+            padding-right: 0.5rem;
+            font-family: var(--sidenav-link-font);
+            font-size: var(--sidenav-link-font-size);
             font-weight: var(--sidenav-link-weight);
+            line-height: 1.5;
             color: var(--sidenav-link-color);
             text-align: left;
             white-space: nowrap;
@@ -204,56 +199,28 @@ side-nav {
             }
         }
 
-        .icon {
+        arpa-icon.icon {
             --icon-size: var(--sidenav-icon-size, 1.2rem);
 
-            font-weight: bold;
+            margin: 0 auto;
             color: var(--sidenav-icon-color);
+        }
+
+        &:hover,
+        &:focus {
+            --sidenav-drop-color: var(--sidenav-drop-active-color);
+
+            background-color: var(--sidenav-link-bg-hover);
         }
 
         &:hover {
             --sidenav-link-color: var(--sidenav-hover-color);
-            --sidenav-drop-color: var(--sidenav-hover-color);
-
-            .icon {
-                color: var(--sidenav-hover-color);
-            }
-
-            background-color: var(--sidenav-link-bg-hover);
+            --sidenav-icon-color: var(--sidenav-icon-color-hover);
         }
 
         &:focus {
             --sidenav-link-color: var(--sidenav-focus-color);
             --sidenav-icon-color: var(--sidenav-focus-color);
-            --sidenav-drop-color: var(--sidenav-focus-color);
-
-            background-color: var(--sidenav-link-bg-hover);
-
-            .arpaButton__content,
-            .listItem__content {
-                text-decoration: underline;
-                text-decoration-thickness: 0.125rem;
-                text-decoration-style: dashed;
-                text-decoration-color: var(--sidenav-focus-color);
-                text-underline-offset: 0.25rem;
-            }
-        }
-    }
-
-    /**
-    * Accordion Item open state
-    */
-
-    .accordion__item--open {
-        > .navButton__button {
-            --sidenav-link-color: var(--grey-650);
-            --sidenav-icon-color: var(--sidenav-open-color);
-            --sidenav-drop-color: var(--color-primary-dark);
-
-            .icon--chevron_left {
-                color: var(--color-primary-dark);
-                transform: rotate(270deg);
-            }
         }
     }
 }
@@ -270,63 +237,33 @@ side-nav {
 
     .navButton {
         gap: var(--sidenav-gap);
-        padding: 0;
     }
 
-    .listItem__link::before,
-    .navButton__button::before {
-        position: absolute;
-        inset: 0.25rem auto 0.25rem 0.25rem;
-        display: block;
-        width: 0.275rem;
-        content: '';
-        background-color: var(--sidenav-drop-color);
-        border-radius: 0.25rem 0 0 0.25rem;
-        transition: var(--theme-transition);
-    }
-
-    .listItem__link::before {
-        right: 0.25rem;
-        left: auto;
-        background-color: transparent;
-        border-radius: 0 0.625rem 0.625rem 0;
-    }
-
-    .listItem__main {
-        max-width: 100%;
-        transition: max-width 0.3s var(--shrink-ease) var(--transition-delay);
+    .listItem__contentWrapper {
+        /* transition: max-width 0.1s var(--easeOutSine) 0s; */
     }
 }
 
 /* SideNav left */
 .sideNav.sideNav--left {
+    --sidenav-padding-collapsed: 0.5rem 0.625rem 0.5rem 0.25rem;
+
     margin-right: var(--sidenav-margin);
-    box-shadow: 0 1.5625rem 3.125rem -0.75rem var(--tw-shadow-color, #00000040);
+    box-shadow: 0 1.5625rem 2rem 0 var(--tw-shadow-color, #00000020);
 }
 
 /* SideNav right */
 .sideNav.sideNav--right {
+    --sidenav-padding-collapsed: 0.5rem 0.25rem 0.5rem 0.75rem;
+
     margin-left: var(--sidenav-margin);
-    box-shadow: 0 1.5625rem 3.125rem -0.75rem var(--tw-shadow-color, #00000040);
+    box-shadow: 0 1.5625rem 2rem 0 var(--tw-shadow-color, #00000020);
 
     .sideNav__tooltip {
         .tooltip__content {
             margin-left: -1rem;
         }
     }
-}
-
-/* - Collapse - */
-
-.sideNav.sideNav--collapsed {
-    --gap: var(--sidenav-collapsed-gap);
-    --transition-width-delay: 0s;
-    --sidenav-padding: var(--sidenav-padding-collapsed);
-    --transform-duration: 0.2s;
-
-    width: var(--sidenav-collapsed-width);
-    min-width: 0;
-    overflow-x: hidden;
 }
 
 /* - Expand - */
@@ -337,6 +274,7 @@ side-nav {
     opacity: 1;
     transition: var(--transition-grow);
 
+    .listItem__contentWrapper,
     .listItem__main {
         transition:
             max-width 0.2s,
@@ -347,6 +285,46 @@ side-nav {
 
     @starting-style {
         opacity: 0;
+    }
+}
+
+/* - Collapse - */
+.sideNav.sideNav--collapsing {
+    --gap: var(--sidenav-collapsed-gap);
+    --sidenav-link-gap: 0;
+    --animation-opacity: 0;
+
+    width: var(--sidenav-collapsed-width);
+    min-width: 0;
+    padding: var(--sidenav-padding-collapsed);
+    overflow-x: hidden;
+
+    .sideNav__tooltip {
+        display: block;
+    }
+
+    .sideNav__toggleButton .icon--expand_more {
+        transform: rotate(-90deg);
+    }
+
+    .listItem__contentWrapper {
+        max-width: 0;
+    }
+
+    .sideNav__titleContainer {
+        .listItem__icon,
+        .listItem__contentWrapper {
+            max-width: 0;
+            margin: 0;
+            opacity: 0;
+        }
+    }
+
+    .sideNav__links,
+    .sideNav__titleContainer {
+        > nav-link .listItem__main {
+            padding-left: 0.5rem;
+        }
     }
 }
 
@@ -364,7 +342,7 @@ side-nav {
             display: none;
         }
 
-        &.sideNav--collapsed.sideNav--collapsed {
+        &.sideNav--collapsing.sideNav--collapsing {
             --sidenav-collapsed-width: 0;
 
             padding: 0;
@@ -378,33 +356,5 @@ side-nav {
 
     .sideNav--right {
         right: 0;
-    }
-}
-
-@media (width > 700px) {
-    .sideNav.sideNav--collapsed {
-        --transition-width-delay: 0s;
-        --animation-opacity: 0;
-
-        .sideNav__tooltip {
-            display: block;
-        }
-
-        .sideNav__toggleButton .icon--expand_more {
-            transform: rotate(-90deg);
-        }
-
-        .sideNav__titleContainer .listItem__icon,
-        .listItem__main {
-            gap: 0;
-            max-width: 0;
-        }
-
-        .sideNav__titleContainer .listItem__icon,
-        .sideNav__links > nav-link .listItem__iconRight,
-        .sideNav__title,
-        .listItem__contentWrapper {
-            opacity: 0;
-        }
     }
 }

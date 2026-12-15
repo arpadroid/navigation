@@ -5,5 +5,5 @@ export { default as ArpaLink } from './components/link/arpaLink.js';
 export { default as IconMenu } from './components/iconMenu/iconMenu.js';
 export { default as NavButton } from './components/navButton/navButton.js';
 export { default as SideNav } from './components/sideNav/sideNav.js';
-export { default as SideNavButton } from './components/sideNav/components/sideNavButton/sideNavButton.js';
+export { default as SideNavButton } from './components/sideNav/sideNavButton.js';
 export { default as NavMenu } from './components/navMenu/navMenu.js';
