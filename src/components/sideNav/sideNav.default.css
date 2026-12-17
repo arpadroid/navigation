@@ -5,22 +5,22 @@ side-nav {
     --sidenav-padding-collapsed: 0.5rem 0.75rem;
     --sidenav-padding: 0.5rem 0.75rem;
     --sidenav-width: min-content;
-    --sidenav-collapsed-width: 4.25rem;
+    --sidenav-collapsed-width: 4rem;
     --sidenav-min-width: 14rem;
     --sidenav-margin: 0.5rem;
     --sideNav-mobile-max: 43.75rem;
     --sidenav-active-color: #4b0082;
 
     /* Colors */
-    --sidenav-focus-color: var(--grey-650);
-    --sidenav-hover-color: var(--grey-800);
-    --sidenav-open-color: var(--grey-500);
+    --sidenav-focus-color: var(--grey-900);
+    --sidenav-hover-color: var(--grey-900);
+    --sidenav-open-color: var(--grey-900);
     --sidenav-drop-color: var(--grey-150);
     --sidenav-drop-active-color: var(--sidenav-active-color);
 
     /* Icons */
     --sidenav-icon-size: 1.1rem;
-    --sidenav-icon-color: var(--grey-500);
+    --sidenav-icon-color: var(--grey-800);
     --sidenav-icon-color-hover: var(--sidenav-active-color);
 
     /* Links */
@@ -238,10 +238,6 @@ side-nav {
     .navButton {
         gap: var(--sidenav-gap);
     }
-
-    .listItem__contentWrapper {
-        /* transition: max-width 0.1s var(--easeOutSine) 0s; */
-    }
 }
 
 /* SideNav left */
@@ -254,7 +250,7 @@ side-nav {
 
 /* SideNav right */
 .sideNav.sideNav--right {
-    --sidenav-padding-collapsed: 0.5rem 0.25rem 0.5rem 0.75rem;
+    --sidenav-padding-collapsed: 0.5rem 0.5rem 0.5rem 0.5rem;
 
     margin-left: var(--sidenav-margin);
     box-shadow: 0 1.5625rem 2rem 0 var(--tw-shadow-color, #00000020);

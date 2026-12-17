@@ -8,8 +8,7 @@
 
     > nav-list {
         margin: 0.75rem 0.25rem;
-        position-area: bottom;
+        position-area: bottom span-left;
         position-anchor: --nav-box;
-        position-try-fallbacks: flip-block;
     }
 }
