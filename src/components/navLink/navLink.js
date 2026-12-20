@@ -6,7 +6,7 @@
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  */
 import { renderNode, editURL, mergeObjects, attr, sanitizeURL, mechanize } from '@arpadroid/tools';
-import { defineCustomElement, getAttributesWithPrefix } from '@arpadroid/tools';
+import { defineCustomElement, getAttributesWithPrefix, getURLParam } from '@arpadroid/tools';
 import { ListItem } from '@arpadroid/lists';
 import { getService } from '@arpadroid/context';
 import { getResource } from '@arpadroid/resources';
@@ -105,10 +105,13 @@ class NavLink extends ListItem {
         const value = this.getParamValue();
         const clear = this.getParamClear();
         let link = this.getProp('link');
-        if (param && value) {
+        if (param && typeof value !== 'undefined') {
             /** @type {Record<string, unknown>} */
             const params = { [param]: value };
             clear?.forEach(param => (params[param] = undefined));
+            if (value === '') {
+                params[param] = undefined;
+            }
             link = editURL(location.href, params);
         }
         return link;
@@ -128,7 +131,9 @@ class NavLink extends ListItem {
      * @returns {string}
      */
     getParamValue() {
-        return this.getProp('param-value');
+        const val = this.getProp('param-value');
+        if (!val && this.hasProp('param-value')) return '';
+        return val;
     }
 
     /**
@@ -171,16 +176,24 @@ class NavLink extends ListItem {
     isSelected() {
         this.nav = /** @type {NavList} */ (this.list);
         let isSelected = false;
+        const paramName = this.getParamName();
+        /** @type {string|undefined} */
+        let paramValue = this.getParamValue();
         if (this.link) {
-            const paramValue = this.getParamValue();
-            if (paramValue && this.filter) {
-                isSelected = this.filter.getValue() === paramValue;
+            if (typeof paramValue !== 'undefined') {
+                paramValue = paramValue || undefined;
+                if (this.filter) {
+                    isSelected = this.filter.getValue() === paramValue;
+                } else {
+                    isSelected = getURLParam(paramName) === paramValue;
+                }
             } else {
                 const path = sanitizeURL(this.link);
                 const currentPath = sanitizeURL(window.parent.location.href);
                 isSelected = path === currentPath;
             }
         }
+
         return isSelected;
     }
 
