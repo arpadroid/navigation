@@ -34,9 +34,9 @@ class NavMenu extends List {
 
     /**
      * Pre-processes a nav link node.
-     * @param {NavLink} link - The nav link to process.
+     * @param {NavLink} _link - The nav link to process.
      */
-    preProcessNavLink(link) {
+    preProcessNavLink(_link) {
         // console.log('Pre-processing nav link:', link);
         // Implement any pre-processing logic for the nav link here.
     }

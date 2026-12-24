@@ -2,10 +2,11 @@
  * @typedef {import('./sideNav.types.js').SideNavConfigType} SideNavConfigType
  * @typedef {import('../navButton/navButton.js').default} NavButton
  * @typedef {import('@arpadroid/ui').IconButton} IconButton
+ * @typedef {import('@arpadroid/ui').Tooltip} Tooltip
  * @typedef {import('./sideNavButton.js').default} SideNavButton
  */
 import { observerMixin, dummySignal, dummyListener, defineCustomElement } from '@arpadroid/tools';
-import { ArpaElement, Tooltip } from '@arpadroid/ui';
+import { ArpaElement } from '@arpadroid/ui';
 import Accordion from '../accordion/accordion.js';
 
 const html = String.raw;
@@ -141,7 +142,8 @@ class SideNav extends ArpaElement {
 
     _initializeTooltip() {
         const linksNode = /** @type {HTMLElement} */ (this.getNode('links'));
-        this.tooltip = new Tooltip({
+        const tooltip = /** @type {Tooltip} */ (document.createElement('arpa-tooltip'));
+        tooltip.setConfig({
             content: 'Thumbnails tooltip',
             classNames: ['sideNav__tooltip'],
             handler: linksNode,
@@ -151,7 +153,8 @@ class SideNav extends ArpaElement {
             cursorPositionAxis: 'y',
             onMouseTargetUpdate: this._onTooltipTargetUpdate
         });
-        this.appendChild(this.tooltip);
+        this.tooltip = tooltip;
+        this.appendChild(tooltip);
     }
 
     /**
