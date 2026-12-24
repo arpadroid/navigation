@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/navigation",
-    "version": "1.0.0",
+    "version": "0.0.1",
     "description": "A library of web components for building navigation interfaces.",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -75,9 +75,7 @@
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
-        "@babel/preset-env": "^8.1.5"
-    },
-    "peerDependencies": {
+        "@babel/preset-env": "^8.1.5",
         "@arpadroid/context": "^0.0.2",
         "@arpadroid/i18n": "^1.0.8",
         "@arpadroid/lists": "^0.0.1",
