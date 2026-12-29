@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./navLink.types').NavLinkConfigType} NavLinkConfigType
+ * @typedef {import('./navLink.types.js').NavLinkConfigType} NavLinkConfigType
  * @typedef {import('@arpadroid/services').Router} Router
  * @typedef {import('../navList/navList.js').default} NavList
  * @typedef {import('@arpadroid/resources').ListResource} ListResource

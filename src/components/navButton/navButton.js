@@ -1,6 +1,6 @@
 /**
- * @typedef {import('./navButton.types').NavButtonConfigType} NavButtonConfigType
- * @typedef {import('../navLink/navLink.types').NavLinkConfigType} NavLinkConfigType
+ * @typedef {import('./navButton.types.js').NavButtonConfigType} NavButtonConfigType
+ * @typedef {import('../navLink/navLink.types.js').NavLinkConfigType} NavLinkConfigType
  * @typedef {import('@arpadroid/lists').ListItem} ListItem
  * @typedef {import('../navList/navList.js').default} NavList
  * @typedef {import('@arpadroid/ui').ArpaZone} ArpaZone

@@ -1,5 +1,5 @@
 import { ArpaElementConfigType } from '@arpadroid/ui';
-import { AccordionConfigType } from '../accordion/accordion.types';
+import { AccordionConfigType } from '../accordion/accordion.types.js';
 
 export type SideNavConfigType = ArpaElementConfigType & {
     icon?: string;

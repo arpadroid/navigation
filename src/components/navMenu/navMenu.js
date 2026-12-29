@@ -1,10 +1,10 @@
 /**
- * @typedef {import('./navMenu.types').NavMenuConfigType} NavMenuConfigType
- * @typedef {import('../navButton/navButton').default} NavButton
+ * @typedef {import('./navMenu.types.js').NavMenuConfigType} NavMenuConfigType
+ * @typedef {import('../navButton/navButton.js').default} NavButton
  */
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';
 import { List } from '@arpadroid/lists';
-import NavLink from '../navLink/navLink';
+import NavLink from '../navLink/navLink.js';
 class NavMenu extends List {
     /**
      * Returns default config.

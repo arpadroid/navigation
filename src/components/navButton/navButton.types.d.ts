@@ -1,5 +1,5 @@
 import { ButtonConfigType } from '@arpadroid/ui';
-import { NavLinkConfigType } from '../navLink/navLink.types';
+import { NavLinkConfigType } from '../navLink/navLink.types.js';
 import { InputComboConfigType } from '@arpadroid/ui';
 
 export type NavButtonConfigType = ButtonConfigType & {

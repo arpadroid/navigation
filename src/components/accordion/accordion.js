@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./accordion.types').AccordionConfigType} AccordionConfigType
+ * @typedef {import('./accordion.types.js').AccordionConfigType} AccordionConfigType
  */
 import { mergeObjects } from '@arpadroid/tools';
 

@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./navList.types').NavListConfigType} NavListConfigType
+ * @typedef {import('./navList.types.js').NavListConfigType} NavListConfigType
  */
 import { mergeObjects } from '@arpadroid/tools';
 import { observerMixin, dummySignal, dummyListener, defineCustomElement } from '@arpadroid/tools';

@@ -1,6 +1,6 @@
 import { ListConfigType } from '@arpadroid/lists';
-import { NavLinkConfigType } from '../navLink/navLink.types';
-import NavLink from '../navLink/navLink';
+import { NavLinkConfigType } from '../navLink/navLink.types.js';
+import NavLink from '../navLink/navLink.js';
 
 export type SelectedCallbackPayloadType = {
     node?: HTMLElement;

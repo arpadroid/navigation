@@ -1,8 +1,8 @@
 /**
- * @typedef {import('./iconMenu.types').IconMenuConfigType} IconMenuConfigType
+ * @typedef {import('./iconMenu.types.js').IconMenuConfigType} IconMenuConfigType
  */
 import { mergeObjects, defineCustomElement } from '@arpadroid/tools';
-import NavButton from '../navButton/navButton';
+import NavButton from '../navButton/navButton.js';
 class IconMenu extends NavButton {
     /** @type {IconMenuConfigType} */
     _config = this._config;
