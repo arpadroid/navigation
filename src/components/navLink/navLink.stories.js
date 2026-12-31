@@ -21,7 +21,7 @@ const NavLinkStory = {
     args: {
         id: 'profile-nav-link',
         content: 'Profile',
-        icon: 'person',
+        icon: 'link',
         link: '#profile',
         label: 'View profile',
         tooltip: 'View profile'
@@ -52,7 +52,7 @@ export const Selected = {
                 expect(link).toHaveAttribute('href', '#profile');
                 expect(link).toHaveAttribute('aria-current', 'location');
                 expect(canvas.getByText('Profile')).toBeInTheDocument();
-                expect(canvas.getByText('person')).toHaveClass('icon--person');
+                expect(canvas.getByText('link')).toHaveClass('icon--link');
             });
         });
     }
