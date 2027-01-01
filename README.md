@@ -4,9 +4,23 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/navigation) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/navigation/issues) | 🤝 [Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/navigation) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/navigation/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 Web components for links, lists, menus, accordion navigation, and collapsible side navigation. The package ships a browser ESM bundle, TypeScript declarations, composed themes and assets, translations, and a custom-elements manifest.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Features](#-features)
+- [Installation](#installation)
+- [Quick Start](#-quick-start)
+- [Public API](#-public-api)
+- [Module Format and Types](#-module-format-and-types)
+- [Development](#-development)
+- [Contributing](#contributing)
+- [License](#-license)
+
+</details>
 
 ## ✨ Features
 
